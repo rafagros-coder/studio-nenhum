@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Nenhum</title>
+<meta name="description" content="Planejamento criativo e produção para a creators economy.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0e0e0e;
+    --white: #f2f0ec;
+    --gray: #3a3a3a;
+    --gray-light: #1e1e1e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* custom cursor */
+  .cursor {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--white);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  }
+  .cursor.hover {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid var(--white);
+  }
+
+  /* nav */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    mix-blend-mode: normal;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.4s forwards;
+  }
+
+  .nav-logo svg { width: 36px; height: 36px; }
+
+  .nav-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    gap: 1px;
+  }
+  .nav-wordmark span:first-child {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    color: var(--white);
+  }
+  .nav-wordmark span:last-child {
+    font-size: 10px;
+    font-weight: 200;
+    letter-spacing: 0.25em;
+    color: var(--white);
+    opacity: 0.6;
+  }
+
+  .nav-contact {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.6s forwards;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .nav-contact::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 0.5px;
+    background: var(--white);
+    transition: width 0.4s ease;
+  }
+  .nav-contact:hover::after { width: 100%; }
+
+  /* hero */
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* orbital system — background */
+  .orbital-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .orbital-bg svg {
+    width: min(900px, 95vw);
+    height: min(900px, 95vw);
+    opacity: 0;
+    animation: fadeIn 2s ease 0.2s forwards;
+  }
+
+  /* center logo */
+  .hero-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+  }
+
+  .hero-symbol {
+    opacity: 0;
+    animation: riseIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  }
+  .hero-symbol svg { width: 120px; height: 120px; }
+
+  .hero-divider {
+    width: 1px;
+    height: 0;
+    background: var(--gray);
+    margin: 0 auto;
+    animation: growLine 0.8s ease 1.2s forwards;
+  }
+
+  .hero-text {
+    margin-top: 0;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.6s forwards;
+  }
+
+  .hero-text .studio {
+    display: block;
+    font-size: clamp(11px, 1.5vw, 14px);
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .hero-text .nenhum {
+    display: block;
+    font-size: clamp(11px, 1.5vw, 14px);
+    font-weight: 200;
+    letter-spacing: 0.4em;
+    color: var(--white);
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+
+  .hero-tagline {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeIn 1s ease 2.2s forwards;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease 2.4s forwards;
+  }
+  .scroll-hint span {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    opacity: 0.3;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 0.5px;
+    height: 40px;
+    background: var(--gray);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    animation: scrollDrop 2s ease-in-out 2.5s infinite;
+  }
+
+  /* contact section */
+  .contact {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-top: 0.5px solid var(--gray-light);
+    overflow: hidden;
+  }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .contact-bg svg {
+    width: 50vw;
+    height: 50vw;
+    opacity: 0.04;
+    transform: translateX(20%);
+  }
+
+  .contact-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    width: 100%;
+    padding: 0 3rem;
+  }
+
+  .contact-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    opacity: 0.3;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  .contact-heading {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 200;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    color: var(--white);
+  }
+  .contact-heading em {
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .field {
+    border-bottom: 0.5px solid var(--gray);
+    padding: 1.2rem 0;
+    position: relative;
+    transition: border-color 0.3s ease;
+  }
+  .field:focus-within { border-color: var(--white); }
+
+  .field label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--white);
+    opacity: 0.3;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    resize: none;
+    caret-color: var(--white);
+  }
+  .field textarea { height: 80px; }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--white);
+    opacity: 0.15;
+    font-weight: 200;
+  }
+
+  .submit-row {
+    margin-top: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .submit-btn {
+    background: transparent;
+    border: 0.5px solid var(--gray);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    cursor: none;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .submit-btn:hover::before { transform: translateY(0); }
+  .submit-btn:hover { color: var(--black); border-color: var(--white); }
+  .submit-btn span { position: relative; z-index: 1; }
+
+  .submit-email {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    opacity: 0.2;
+    text-decoration: none;
+    transition: opacity 0.3s;
+  }
+  .submit-email:hover { opacity: 0.6; }
+
+  /* footer */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 0.5px solid var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer span {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    opacity: 0.2;
+    text-transform: uppercase;
+  }
+
+  /* animations */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes growLine {
+    from { height: 0; }
+    to { height: 32px; }
+  }
+  @keyframes scrollDrop {
+    0% { top: -100%; }
+    50% { top: 100%; }
+    100% { top: 100%; }
+  }
+  @keyframes orbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes orbitSpinReverse {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+
+  .orbit-ring-1 {
+    transform-origin: 450px 450px;
+    animation: orbitSpin 80s linear infinite;
+  }
+  .orbit-ring-2 {
+    transform-origin: 450px 450px;
+    animation: orbitSpinReverse 50s linear infinite;
+  }
+  .orbit-ring-3 {
+    transform-origin: 450px 450px;
+    animation: orbitSpin 120s linear infinite;
+  }
+
+  /* success state */
+  .success-msg {
+    display: none;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    opacity: 0.6;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1.5rem; }
+    .scroll-hint { display: none; }
+    .contact-inner { padding: 0 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 8px; text-align: center; }
+    .submit-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 36 36" fill="none">
+      <circle cx="7" cy="18" r="2.5" stroke="#f2f0ec" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.4"/>
+      <circle cx="14" cy="9" r="4" stroke="#f2f0ec" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.4"/>
+      <circle cx="14" cy="27" r="1.8" fill="#f2f0ec"/>
+      <circle cx="24" cy="13" r="9" stroke="#f2f0ec" stroke-width="1"/>
+      <circle cx="24" cy="13" r="1.5" fill="#f2f0ec"/>
+    </svg>
+    <div class="nav-wordmark">
+      <span>Studio</span>
+      <span>Nenhum</span>
+    </div>
+  </div>
+  <a href="#contato" class="nav-contact">Contato</a>
+</nav>
+
+<section class="hero">
+  <div class="orbital-bg">
+    <svg viewBox="0 0 900 900" fill="none">
+      <g class="orbit-ring-1">
+        <circle cx="450" cy="450" r="280" stroke="#f2f0ec" stroke-width="0.4" opacity="0.06"/>
+        <circle cx="450" cy="170" r="5" fill="#f2f0ec" opacity="0.15"/>
+        <circle cx="730" cy="450" r="3" stroke="#f2f0ec" stroke-width="0.6" opacity="0.2"/>
+      </g>
+      <g class="orbit-ring-2">
+        <circle cx="450" cy="450" r="180" stroke="#f2f0ec" stroke-width="0.4" opacity="0.08"/>
+        <circle cx="450" cy="270" r="7" stroke="#f2f0ec" stroke-width="0.6" opacity="0.15"/>
+        <circle cx="270" cy="450" r="3" fill="#f2f0ec" opacity="0.2"/>
+      </g>
+      <g class="orbit-ring-3">
+        <circle cx="450" cy="450" r="380" stroke="#f2f0ec" stroke-width="0.3" opacity="0.04"/>
+        <circle cx="450" cy="70" r="4" fill="#f2f0ec" opacity="0.1"/>
+        <circle cx="830" cy="450" r="6" stroke="#f2f0ec" stroke-width="0.5" opacity="0.08"/>
+        <circle cx="450" cy="830" r="2.5" fill="#f2f0ec" opacity="0.12"/>
+      </g>
+      <circle cx="450" cy="450" r="1.5" fill="#f2f0ec" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-symbol">
+      <svg viewBox="0 0 120 120" fill="none">
+        <circle cx="22" cy="60" r="7" stroke="#f2f0ec" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.35"/>
+        <circle cx="44" cy="34" r="11" stroke="#f2f0ec" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.35"/>
+        <circle cx="44" cy="86" r="5" fill="#f2f0ec"/>
+        <circle cx="76" cy="46" r="26" stroke="#f2f0ec" stroke-width="1.2"/>
+        <circle cx="76" cy="46" r="4" fill="#f2f0ec"/>
+      </svg>
+    </div>
+    <div class="hero-divider" style="height:32px; margin: 0 auto;"></div>
+    <div class="hero-text" style="margin-top: 0;">
+      <span class="studio">Studio</span>
+      <span class="nenhum">Nenhum</span>
+    </div>
+  </div>
+
+  <p class="hero-tagline">Planejamento criativo · Produção · Creators economy</p>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Rolar</span>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="contact-bg">
+    <svg viewBox="0 0 500 500" fill="none">
+      <circle cx="250" cy="250" r="200" stroke="white" stroke-width="0.5"/>
+      <circle cx="250" cy="250" r="130" stroke="white" stroke-width="0.5"/>
+      <circle cx="250" cy="250" r="60" stroke="white" stroke-width="0.5"/>
+      <circle cx="250" cy="50" r="12" stroke="white" stroke-width="0.5"/>
+      <circle cx="450" cy="250" r="8" fill="white"/>
+      <circle cx="120" cy="250" r="5" stroke="white" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <div class="contact-inner">
+    <p class="contact-label">Contato</p>
+    <h2 class="contact-heading">Tem um<br><em>projeto</em> em mente?</h2>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="field">
+        <label>Nome</label>
+        <input type="text" placeholder="Seu nome" required>
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com" required>
+      </div>
+      <div class="field">
+        <label>Mensagem</label>
+        <textarea placeholder="Conte sobre seu projeto..."></textarea>
+      </div>
+      <div class="submit-row">
+        <button type="submit" class="submit-btn"><span>Enviar</span></button>
+        <a href="mailto:contato@studionenhum.com" class="submit-email">contato@studionenhum.com</a>
+      </div>
+      <p class="success-msg" id="success">Mensagem recebida. Em breve entraremos em contato.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>Studio Nenhum · São Paulo</span>
+  <span>© 2026</span>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  let mx = 0, my = 0, cx = 0, cy = 0;
+
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+  function animCursor() {
+    cx += (mx - cx) * 0.12;
+    cy += (my - cy) * 0.12;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  document.querySelectorAll('a, button, input, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn span');
+    btn.textContent = '...';
+    setTimeout(() => {
+      e.target.style.opacity = '0.3';
+      e.target.style.pointerEvents = 'none';
+      document.getElementById('success').style.display = 'block';
+    }, 800);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.contact-inner > *').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
